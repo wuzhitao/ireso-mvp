@@ -1,0 +1,24 @@
+#!/bin/bash
+echo "🔍 Git Bash预提交检查..."
+
+# 检查.py文件语法
+if git diff --cached --name-only | grep -q '\.py$'; then
+    echo "🐍 检查Python语法..."
+    for file in $(git diff --cached --name-only --diff-filter=ACM | grep '\.py$'); do
+        if ! python -m py_compile "$file" 2>/dev/null; then
+            echo "❌ 语法错误: $file"
+            exit 1
+        fi
+    done
+fi
+
+# 检查文件大小（警告但不阻止）
+MAX_SIZE=10485760  # 10MB
+for file in $(git diff --cached --name-only --diff-filter=ACM); do
+    size=$(wc -c < "$file" 2>/dev/null || echo 0)
+    if [ "$size" -gt "$MAX_SIZE" ]; then
+        echo "⚠️  大文件警告: $file ($((size/1024/1024))MB)"
+    fi
+done
+
+echo "✅ 预提交检查完成"

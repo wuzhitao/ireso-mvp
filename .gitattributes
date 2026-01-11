@@ -1,0 +1,23 @@
+# Git Bash优化配置
+
+# 文本文件处理
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+
+# Windows脚本特殊处理
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制文件
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+
+# 确保Git正确处理所有文件
+* text=auto
