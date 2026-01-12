@@ -1,6 +1,7 @@
 # 🎯 Git Bash团队速查卡
 
 ---
+
 ## 🔄 每日工作流
 
 ```bash
@@ -19,7 +20,9 @@ ireso-deploy # 测试
 ireso-finish # 完成
 
 ```
+
 ---
+
 ## 📝 提交规范
 
 ```text
@@ -76,7 +79,9 @@ git commit -m "更新代码"                    # 太模糊
 git commit -m "修复bug"                     # 无范围无描述
 git commit -m "做了很多修改，包括..."       # 太长无重点
 ```
+
 ---
+
 ## 🛠️ 常用命令
 
 ```bash
@@ -98,7 +103,9 @@ git stash pop           # 恢复工作
 git add .
 git commit -m "解决冲突 [phase:1]"
 ```
+
 ---
+
 ## ⚠️ 重要规则
 
 1. ✅  **必须** ：提交消息包含 [phase:1]
@@ -106,7 +113,9 @@ git commit -m "解决冲突 [phase:1]"
 3. ✅  **必须** ：功能完成后立即 ireso-finish
 4. ❌  **禁止** ：直接在main分支开发
 5. ❌  **禁止** ：提交大于10MB的文件
+
 ---
+
 ## 🆘 紧急情况
 
 ```text
@@ -121,7 +130,9 @@ git reset --hard HEAD@{1} # 恢复
 ./scripts/git-setup.sh   # 重新初始化
 ./scripts/check-env.sh   # 检查环境
 ```
+
 ---
+
 ## 📞 团队支持
 
 * **技术负责人** ：张三 (@zhangsan)
